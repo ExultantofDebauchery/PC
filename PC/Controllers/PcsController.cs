@@ -20,7 +20,7 @@ public class PcsController:ControllerBase
     }
 
     [HttpGet("{id}/components")]
-    public async Task<IActionResult> GetComponents(int id)
+    public async Task<IActionResult> GetComponents([FromRoute]int id)
     {
         var result = await _dbService.GetComponents(id);
         if (result == null)
@@ -31,14 +31,14 @@ public class PcsController:ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreatePc(CreatePcDTO dto)
+    public async Task<IActionResult> CreatePc([FromRoute] CreatePcDTO dto)
     {
         var result = await _dbService.CreatePc(dto);
         return Created("",result);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdatePc(int id, CreatePcDTO dto)
+    public async Task<IActionResult> UpdatePc([FromRoute]int id, [FromBody]CreatePcDTO dto)
     {
         var result = await _dbService.UpdatePc(id, dto);
         if (!result)
@@ -49,7 +49,7 @@ public class PcsController:ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeletePc(int id)
+    public async Task<IActionResult> DeletePc([FromRoute] int id)
     {
         var result=await _dbService.DeletePc(id);
         if(!result)
